@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteSense Navigation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="sidebar">
+            <h1>RouteSense</h1>
+            <div id="info-panel">
+                <div class="info-item full-width">
+                    <label>Position</label>
+                    <span id="pos-display">--°N, --°E</span>
+                </div>
+                <div class="info-item">
+                    <label>Speed</label>
+                    <span id="speed-display">0.0 kn</span>
+                </div>
+                <div class="info-item">
+                    <label>Heading</label>
+                    <span id="hdg-display">000°</span>
+                </div>
+                <div class="info-item">
+                    <label>Next Waypoint</label>
+                    <span id="wp-display">--</span>
+                </div>
+                <div class="info-item">
+                    <label>ETA</label>
+                    <span id="eta-display">--:--</span>
+                </div>
+                <div class="info-item full-width">
+                    <label>Distance to Destination</label>
+                    <span id="dist-display">-- nm</span>
+                </div>
+            </div>
+            <div id="controls">
+                <button id="btn-play">Start Simulation</button>
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <label for="speed-slider">SPEED FACTOR</label>
+                        <span id="speed-val-display" class="slider-value">0%</span>
+                    </div>
+                    <input type="range" id="speed-slider" min="0" max="100" value="0">
+                </div>
+                <button id="btn-relocate" style="background-color: #f39c12; margin-top: 10px;">Relocate Vessel
+                    (Off)</button>
+
+                <div class="info-item" style="margin-top: 20px; border: none; background: transparent; padding: 0;">
+                    <label>Orientation Mode</label>
+                    <div class="toggle-container">
+                        <button id="btn-north-up" class="mode-btn active">North Up</button>
+                        <button id="btn-head-up" class="mode-btn">Head Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="map-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
