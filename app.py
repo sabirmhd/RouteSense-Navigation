@@ -60,10 +60,6 @@ def update_route():
     current_route.clear()
     for wp in waypoints:
         current_route.add_waypoint(wp['lat'], wp['lon'])
-    
-    # Update vessel's route immediately? 
-    # Or just store it? Requirement says "Define and edit a route".
-    # Let's auto-assign for simple simulation workflow.
     vessel.set_route(current_route)
     
     return jsonify({'status': 'ok', 'count': len(current_route.waypoints)})
@@ -77,8 +73,6 @@ def relocate_vessel():
     if lat is not None and lon is not None:
         vessel.lat = float(lat)
         vessel.lon = float(lon)
-        # Maybe reset history or other state if needed?
-        # For now just simple position set.
         return jsonify({'status': 'ok', 'lat': vessel.lat, 'lon': vessel.lon})
     return jsonify({'status': 'error', 'message': 'Missing lat/lon'}), 400
 
@@ -89,7 +83,6 @@ def control_vessel():
     if 'speed' in data:
         vessel.speed = float(data['speed'])
     if 'paused' in data:
-        # Toggle logic if needed, or just set speed to 0
         vessel.isActive = not data['paused']
         
     return jsonify({'status': 'ok', 'speed': vessel.speed})
